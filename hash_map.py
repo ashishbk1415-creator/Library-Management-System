@@ -126,3 +126,12 @@ class HashMap:
     @property
     def capacity(self) -> int:
         return len(self._buckets)
+
+    @property
+    def capacity(self) -> int:
+        return len(self._buckets)
+
+    @property
+    def load_factor(self) -> float:
+        """Return the current load factor."""
+        return self._size / self.capacity
