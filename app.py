@@ -12,7 +12,7 @@ from flask import Flask, flash, redirect, render_template_string, request, url_f
 from library import Library, LibraryError
 
 app = Flask(__name__)
-app.secret_key = "dev-only-change-me"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "development-only-change-me")
 lib = Library()
 
 
@@ -162,4 +162,4 @@ def add_member():
 seed()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
