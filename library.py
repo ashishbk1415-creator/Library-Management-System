@@ -48,11 +48,14 @@ class Library:
         return book
 
     def remove_book(self, isbn: str) -> None:
-        book = self._require_book(isbn)
-        if book.available != book.total_copies:
-            raise LibraryError("cannot remove a book that is on loan")
-        self._books.remove(isbn)
-        self._title_index.delete((book.title.lower(), isbn))
+  isbn = str(isbn)  
+  book = self._require_book(isbn)
+
+    if book.available != book.total_copies or not book.reservations.is_empty():
+        raise LibraryError("cannot remove a book that is on loan or reserved")
+
+    self._books.remove(isbn)
+    self._title_index.delete((book.title.lower(), isbn))
 
     def find_by_isbn(self, isbn: str) -> Optional[Book]:
         return self._books.get(str(isbn))
