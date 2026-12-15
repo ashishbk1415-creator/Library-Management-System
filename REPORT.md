@@ -28,7 +28,7 @@ Let *n* be the number of items and *k* the number of results.
 
 These bounds follow Cormen *et al.* (2022) and Sedgewick and Wayne (2011). Hash-map worst case arises when every key collides; with a good hash and load factor kept below 0.75, expected chain length is constant (Cormen *et al.*, 2022). An unbalanced BST degenerates to a linked list on sorted input, which is realistic here because ISBNs are often added in batches. AVL trees remove this risk by keeping height at most about 1.44 log₂ *n* (Adelson-Velsky and Landis, 1962).
 
-I confirmed the theory empirically (Python, one machine, `benchmarks.py`). Sorting random data: at *n* = 5,000 bubble sort took 801 ms, insertion sort 312 ms and merge sort 8 ms; at *n* = 100,000 merge sort took 239 ms, whereas bubble sort would need roughly 10⁸ comparisons. For 1,000 lookups at *n* = 100,000, a linear scan took 292 ms against 1.2 ms (hash map) and 1.5 ms (AVL). Inserting 50,000 keys in sorted order gave an AVL height of 16, against 50,000 for an unbalanced BST.
+I confirmed the theory empirically (Python, one machine, `benchmarks.py`). Sorting random data: at *n* = 5,000 bubble sort took 801 ms, insertion sort 312 ms and merge sort 8 ms; at *n* = 100,000 merge sort took 239 ms, whereas a standard bubble sort on 100,000 elements can require approximately 5 billion comparisons in the worst case. For 1,000 lookups at *n* = 100,000, a linear scan took 292 ms against 1.2 ms (hash map) and 1.5 ms (AVL). Inserting 50,000 keys in sorted order gave an AVL height of 16, against 50,000 for an unbalanced BST.
 
 ## 3. Justification of choices (LO2)
 
