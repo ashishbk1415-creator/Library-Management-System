@@ -151,3 +151,8 @@ class AVLTree:
             out.append((node.key, node.value))
         if node.key < high:
             self._range(node.right, low, high, out)
+
+       def clear(self) -> None:
+        """Remove all items from the tree in O(1) time."""
+        self._root = None
+        self._size = 0
